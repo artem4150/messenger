@@ -1,0 +1,70 @@
+
+> messenger-web@0.1.0 build
+> next build
+
+  ▲ Next.js 14.2.7
+  - Environments: .env.local
+
+   Creating an optimized production build ...
+<w> [webpack.cache.PackFileCacheStrategy] Skipped not serializable cache item 'Compilation/modules|C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\build\webpack\loaders\css-loader\src\index.js??ruleSet[1].rules[13].oneOf[12].use[2]!C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\build\webpack\loaders\postcss-loader\src\index.js??ruleSet[1].rules[13].oneOf[12].use[3]!C:\Users\artem\Desktop\messenger\web\app\globals.css': No serializer registered for PostCSSSyntaxError
+<w> while serializing webpack/lib/cache/PackFileCacheStrategy.PackContentItems -> webpack/lib/NormalModule -> webpack/lib/ModuleBuildError -> PostCSSSyntaxError
+Failed to compile.
+
+./app/globals.css:70:5
+Syntax error: C:\Users\artem\Desktop\messenger\web\app\globals.css The `shadow-[0_8px_32px_0_rgba(0,` class does not exist. If `shadow-[0_8px_32px_0_rgba(0,` is a custom class, make sure it is defined within a `@layer` directive.
+
+ [90m 68 | [39m[36m@layer[39m utilities [33m{[39m
+ [90m 69 | [39m  [33m.glass[39m [33m{[39m
+[1m[31m>[39m[22m[90m 70 | [39m    [36m@apply[39m bg-background/50 backdrop-blur-xl border border-white/10 shadow-[33m[[39m[36m0_8px_32px_0_rgba[39m[36m(0, 0, 0, 0.05)[39m[33m][39m[33m;[39m
+ [90m    | [39m    [1m[31m^[39m[22m
+ [90m 71 | [39m  [33m}[39m
+ [90m 72 | [39m
+
+./app/globals.css
+Syntax error: C:\Users\artem\Desktop\messenger\web\app\globals.css The `shadow-[0_8px_32px_0_rgba(0,` class does not exist. If `shadow-[0_8px_32px_0_rgba(0,` is a custom class, make sure it is defined within a `@layer` directive. (70:5)
+
+ [90m 68 | [39m[36m@layer[39m utilities [33m{[39m
+ [90m 69 | [39m  [33m.glass[39m [33m{[39m
+[1m[31m>[39m[22m[90m 70 | [39m    [36m@apply[39m bg-background/50 backdrop-blur-xl border border-white/10 shadow-[33m[[39m[36m0_8px_32px_0_rgba[39m[36m(0, 0, 0, 0.05)[39m[33m][39m[33m;[39m
+ [90m    | [39m    [1m[31m^[39m[22m
+ [90m 71 | [39m  [33m}[39m
+ [90m 72 | [39m
+
+    at tryRunOrWebpackError (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:28:312989)
+    at __webpack_require_module__ (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:28:131165)
+    at __nested_webpack_require_153728__ (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:28:130607)
+    at C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:28:131454
+    at symbolIterator (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\neo-async\async.js:1:14444)
+    at done (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\neo-async\async.js:1:14824)
+    at Hook.eval [as callAsync] (eval at create (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:13:28858), <anonymous>:15:1)
+    at Hook.CALL_ASYNC_DELEGATE [as _callAsync] (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:13:26012)
+    at C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:28:130328
+    at symbolIterator (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\neo-async\async.js:1:14402)
+-- inner error --
+Syntax error: C:\Users\artem\Desktop\messenger\web\app\globals.css The `shadow-[0_8px_32px_0_rgba(0,` class does not exist. If `shadow-[0_8px_32px_0_rgba(0,` is a custom class, make sure it is defined within a `@layer` directive. (70:5)
+
+ [90m 68 | [39m[36m@layer[39m utilities [33m{[39m
+ [90m 69 | [39m  [33m.glass[39m [33m{[39m
+[1m[31m>[39m[22m[90m 70 | [39m    [36m@apply[39m bg-background/50 backdrop-blur-xl border border-white/10 shadow-[33m[[39m[36m0_8px_32px_0_rgba[39m[36m(0, 0, 0, 0.05)[39m[33m][39m[33m;[39m
+ [90m    | [39m    [1m[31m^[39m[22m
+ [90m 71 | [39m  [33m}[39m
+ [90m 72 | [39m
+
+    at Object.<anonymous> (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\build\webpack\loaders\css-loader\src\index.js??ruleSet[1].rules[13].oneOf[12].use[2]!C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\build\webpack\loaders\postcss-loader\src\index.js??ruleSet[1].rules[13].oneOf[12].use[3]!C:\Users\artem\Desktop\messenger\web\app\globals.css:1:7)
+    at C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:28:922493
+    at Hook.eval [as call] (eval at create (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:13:28636), <anonymous>:7:1)
+    at Hook.CALL_DELEGATE [as _call] (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:13:25906)
+    at C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:28:131198
+    at tryRunOrWebpackError (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:28:312943)
+    at __webpack_require_module__ (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:28:131165)
+    at __nested_webpack_require_153728__ (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:28:130607)
+    at C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\webpack\bundle5.js:28:131454
+    at symbolIterator (C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\compiled\neo-async\async.js:1:14444)
+
+Generated code for C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\build\webpack\loaders\css-loader\src\index.js??ruleSet[1].rules[13].oneOf[12].use[2]!C:\Users\artem\Desktop\messenger\web\node_modules\next\dist\build\webpack\loaders\postcss-loader\src\index.js??ruleSet[1].rules[13].oneOf[12].use[3]!C:\Users\artem\Desktop\messenger\web\app\globals.css
+
+Import trace for requested module:
+./app/globals.css
+
+
+> Build failed because of webpack errors

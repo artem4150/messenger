@@ -1,0 +1,6 @@
+DROP TABLE IF EXISTS messages;
+DROP TABLE IF EXISTS chat_members;
+DROP TABLE IF EXISTS chats;
+DROP TYPE IF EXISTS message_kind;
+DROP TYPE IF EXISTS member_role;
+DROP TYPE IF EXISTS chat_type;

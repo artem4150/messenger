@@ -1,0 +1,155 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: messenger
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  nats:
+    image: nats:2.10
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+
+  minio:
+    image: minio/minio:RELEASE.2024-06-13T22-53-53Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio:/data
+
+  auth:
+    build:
+      context: ..
+      dockerfile: services/auth/Dockerfile
+    environment:
+      GRPC_PORT: 9090
+      JWT_SECRET: dev-secret
+      AUTH_PASSWORD: password
+      METRICS_PORT: 9095
+    depends_on:
+      - postgres
+    ports:
+      - "9091:9090"
+      - "9095:9095"
+
+  chat:
+    build:
+      context: ..
+      dockerfile: services/chat/Dockerfile
+    environment:
+      GRPC_PORT: 9090
+    depends_on:
+      - postgres
+      - nats
+    ports:
+      - "9092:9090"
+
+  contacts:
+    build:
+      context: ..
+      dockerfile: services/contacts/Dockerfile
+    environment:
+      GRPC_PORT: 9090
+    depends_on:
+      - postgres
+    ports:
+      - "9097:9090"
+
+  call:
+    build:
+      context: ..
+      dockerfile: services/call/Dockerfile
+    environment:
+      GRPC_PORT: 9090
+      METRICS_PORT: 9096
+      CHAT_GRPC_ADDR: chat:9090
+    depends_on:
+      - nats
+      - redis
+      - postgres
+    ports:
+      - "9093:9090"
+      - "9096:9096"
+
+  ai:
+    build:
+      context: ..
+      dockerfile: services/ai/Dockerfile
+    environment:
+      GRPC_PORT: 9090
+      AI_PROVIDER: "${AI_PROVIDER:-auto}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-1.5-flash}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      OPENAI_MODEL: "${OPENAI_MODEL:-gpt-4o-mini}"
+      OPENAI_BASE_URL: "${OPENAI_BASE_URL:-https://api.openai.com/v1/chat/completions}"
+      OPENAI_TIMEOUT_SECONDS: "${OPENAI_TIMEOUT_SECONDS:-20}"
+      OPENAI_MAX_TOKENS: "${OPENAI_MAX_TOKENS:-256}"
+      OPENAI_TEMPERATURE: "${OPENAI_TEMPERATURE:-0.4}"
+      OPENAI_RESPONSE_FORMAT: "${OPENAI_RESPONSE_FORMAT:-json_object}"
+    ports:
+      - "9094:9090"
+
+  gateway:
+    build:
+      context: ..
+      dockerfile: services/gateway/Dockerfile
+    environment:
+      HTTP_PORT: 8080
+      AUTH_GRPC_ADDR: auth:9090
+      CHAT_GRPC_ADDR: chat:9090
+      CALL_GRPC_ADDR: call:9090
+      AI_GRPC_ADDR: ai:9090
+      CONTACTS_GRPC_ADDR: contacts:9090
+      NATS_URL: nats://nats:4222
+      REDIS_ADDR: redis:6379
+      MINIO_ENABLED: "${MINIO_ENABLED:-true}"
+      MINIO_ENDPOINT: "${MINIO_ENDPOINT:-minio:9000}"
+      MINIO_ACCESS_KEY: "${MINIO_ACCESS_KEY:-minioadmin}"
+      MINIO_SECRET_KEY: "${MINIO_SECRET_KEY:-minioadmin}"
+      MINIO_BUCKET: "${MINIO_BUCKET:-messenger}"
+      MINIO_USE_SSL: "${MINIO_USE_SSL:-false}"
+      VAPID_PUBLIC_KEY: "${VAPID_PUBLIC_KEY:-}"
+      VAPID_PRIVATE_KEY: "${VAPID_PRIVATE_KEY:-}"
+      VAPID_SUBJECT: "${VAPID_SUBJECT:-mailto:admin@example.com}"
+    depends_on:
+      - auth
+      - chat
+      - call
+      - ai
+      - contacts
+      - nats
+      - redis
+    ports:
+      - "8080:8080"
+
+  web:
+    build:
+      context: ..
+      dockerfile: web/Dockerfile
+    environment:
+      NODE_ENV: production
+    depends_on:
+      - gateway
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:
+  minio:

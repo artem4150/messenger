@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Apple System Colors - Light Mode */
+    --background: 0 0% 100%;
+    /* Pure White */
+    --foreground: 0 0% 0%;
+    /* Pure Black */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    /* System Blue */
+    --primary: 211 100% 50%;
+    /* #007AFF */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 96%;
+    /* System Gray 6 #F2F2F7 */
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 240 5% 96%;
+    /* System Gray 6 */
+    --muted-foreground: 240 4% 46%;
+    /* System Gray 2 #AEAEB2 */
+
+    --accent: 211 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 348 100% 54%;
+    /* System Red #FF3B30 */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 6% 90%;
+    /* Separator Non-Opaque #E5E5EA */
+    --input: 240 5% 96%;
+    /* System Gray 6 */
+    --ring: 211 100% 50%;
+
+    --radius: 0.85rem;
+    /* Apple-like stronger rounded corners */
+  }
+
+  .dark {
+    /* Apple System Colors - Dark Mode */
+    --background: 0 0% 0%;
+    /* Pure Black */
+    --foreground: 0 0% 100%;
+    /* Pure White */
+    --card: 0 0% 11%;
+    /* System Gray 6 Dark #1C1C1E */
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 100%;
+
+    /* System Blue Dark */
+    --primary: 213 100% 60%;
+    /* #0A84FF */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 11%;
+    /* System Gray 6 Dark #1C1C1E */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 11%;
+    --muted-foreground: 240 5% 65%;
+    /* System Gray 2 Dark #98989D */
+
+    --accent: 213 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 351 100% 63%;
+    /* System Red Dark #FF453A */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 22%;
+    /* Separator Non-Opaque Dark #38383A */
+    --input: 0 0% 11%;
+    --ring: 213 100% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* Enforce strict Apple system fonts */
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  }
+}
+
+@layer utilities {
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  .typing-dot {
+    animation: typingPulse 1s ease-in-out infinite;
+  }
+}
+
+@keyframes typingPulse {
+
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@layer utilities {
+
+  /* Restrained Apple-style glass - only for functional blurred overlays like header/bars */
+  .apple-glass {
+    @apply bg-background/70 backdrop-blur-xl border-b border-border/50;
+
+    @supports (-webkit-backdrop-filter: none) {
+      @apply bg-background/50;
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+    }
+  }
+
+  /* No custom scrollbars - use native system scrollbars for native feel, or hide */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

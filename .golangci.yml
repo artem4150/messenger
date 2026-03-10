@@ -1,0 +1,14 @@
+run:
+  timeout: 5m
+linters:
+  enable:
+    - govet
+    - errcheck
+    - staticcheck
+    - unused
+    - revive
+linters-settings:
+  revive:
+    rules:
+      - name: exported
+        disabled: true

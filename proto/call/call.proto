@@ -1,0 +1,115 @@
+syntax = "proto3";
+
+package messenger.call;
+
+option go_package = "github.com/example/messenger/proto/call;callpb";
+
+import "common/common.proto";
+import "ai/ai.proto";
+
+message CreateRoomRequest {
+  string room_id = 1;
+  string chat_id = 2;
+  string owner_id = 3;
+  string title = 4;
+}
+
+message CreateRoomResponse {
+  messenger.common.CallRoom room = 1;
+}
+
+message JoinRoomRequest {
+  string room_id = 1;
+  string user_id = 2;
+}
+
+message JoinRoomResponse {
+  bool ok = 1;
+}
+
+message LeaveRoomRequest {
+  string room_id = 1;
+  string user_id = 2;
+}
+
+message LeaveRoomResponse {
+  bool ok = 1;
+}
+
+enum SignalType {
+  SIGNAL_TYPE_UNSPECIFIED = 0;
+  SIGNAL_TYPE_OFFER = 1;
+  SIGNAL_TYPE_ANSWER = 2;
+  SIGNAL_TYPE_ICE = 3;
+}
+
+message PublishSignalRequest {
+  string room_id = 1;
+  string from_id = 2;
+  string to_id = 3;
+  SignalType type = 4;
+  string payload = 5;
+}
+
+message PublishSignalResponse {
+  bool ok = 1;
+}
+
+message ListParticipantsRequest {
+  string room_id = 1;
+}
+
+message ListParticipantsResponse {
+  repeated messenger.common.Participant participants = 1;
+}
+
+message SaveSummaryRequest {
+  string room_id = 1;
+  repeated string summary = 2;
+  repeated messenger.ai.TodoItem todos = 3;
+}
+
+message SaveSummaryResponse {
+  bool ok = 1;
+}
+
+message GetSummaryRequest {
+  string room_id = 1;
+}
+
+message GetSummaryResponse {
+  repeated string summary = 1;
+  repeated messenger.ai.TodoItem todos = 2;
+  string created_by = 3;
+  int64 created_at = 4;
+}
+
+message CallHistoryItem {
+  string room_id = 1;
+  string chat_id = 2;
+  string created_by = 3;
+  int64 created_at = 4;
+  int64 ended_at = 5;
+  string status = 6;
+  bool joined = 7;
+}
+
+message ListHistoryRequest {
+  messenger.common.Pagination pagination = 1;
+}
+
+message ListHistoryResponse {
+  repeated CallHistoryItem calls = 1;
+  string next_cursor = 2;
+}
+
+service CallService {
+  rpc CreateRoom(CreateRoomRequest) returns (CreateRoomResponse);
+  rpc JoinRoom(JoinRoomRequest) returns (JoinRoomResponse);
+  rpc LeaveRoom(LeaveRoomRequest) returns (LeaveRoomResponse);
+  rpc PublishSignal(PublishSignalRequest) returns (PublishSignalResponse);
+  rpc ListParticipants(ListParticipantsRequest) returns (ListParticipantsResponse);
+  rpc ListHistory(ListHistoryRequest) returns (ListHistoryResponse);
+  rpc SaveSummary(SaveSummaryRequest) returns (SaveSummaryResponse);
+  rpc GetSummary(GetSummaryRequest) returns (GetSummaryResponse);
+}

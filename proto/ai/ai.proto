@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package messenger.ai;
+
+option go_package = "github.com/example/messenger/proto/ai;aipb";
+
+import "common/common.proto";
+
+message SmartReplyRequest {
+  string text = 1;
+  string tone = 2;
+  repeated messenger.common.Message context = 3;
+}
+
+message SmartReplyResponse {
+  repeated string variants = 1;
+}
+
+message CallSummaryRequest {
+  string notes = 1;
+  string language = 2;
+}
+
+message TodoItem {
+  string text = 1;
+  string owner = 2;
+  string priority = 3;
+}
+
+message CallSummaryResponse {
+  repeated string summary = 1;
+  repeated TodoItem todos = 2;
+}
+
+service AIService {
+  rpc SmartReply(SmartReplyRequest) returns (SmartReplyResponse);
+  rpc CallSummary(CallSummaryRequest) returns (CallSummaryResponse);
+}

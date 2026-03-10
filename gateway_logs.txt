@@ -1,0 +1,6 @@
+panic: dial tcp: lookup nats: i/o timeout
+
+goroutine 1 [running]:
+main.main()
+	C:/Users/artem/Desktop/messenger/services/gateway/main.go:188 +0x26c8
+exit status 2

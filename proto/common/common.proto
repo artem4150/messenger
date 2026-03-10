@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+package messenger.common;
+
+option go_package = "github.com/example/messenger/proto/common;commonpb";
+
+message Pagination {
+  int32 limit = 1;
+  string cursor = 2;
+}
+
+enum ChatType {
+  CHAT_TYPE_UNSPECIFIED = 0;
+  CHAT_TYPE_DIRECT = 1;
+  CHAT_TYPE_GROUP = 2;
+}
+
+enum MemberRole {
+  MEMBER_ROLE_UNSPECIFIED = 0;
+  MEMBER_ROLE_OWNER = 1;
+  MEMBER_ROLE_ADMIN = 2;
+  MEMBER_ROLE_MEMBER = 3;
+}
+
+enum MessageKind {
+  MESSAGE_KIND_UNSPECIFIED = 0;
+  MESSAGE_KIND_TEXT = 1;
+  MESSAGE_KIND_VOICE = 2;
+}
+
+message User {
+  string id = 1;
+  string email = 2;
+  string display_name = 3;
+  string avatar_url = 4;
+}
+
+message ChatMember {
+  User user = 1;
+  MemberRole role = 2;
+  int64 joined_at = 3;
+}
+
+message Chat {
+  string id = 1;
+  ChatType type = 2;
+  string title = 3;
+  string created_by = 4;
+  repeated ChatMember members = 5;
+  int64 created_at = 6;
+}
+
+message Message {
+  string id = 1;
+  string chat_id = 2;
+  string sender_id = 3;
+  MessageKind kind = 4;
+  string text = 5;
+  string media_url = 6;
+  int64 created_at = 7;
+  string client_message_id = 8;
+  bool read = 9;
+}
+
+message CallRoom {
+  string id = 1;
+  string chat_id = 2;
+  string owner_id = 3;
+  string title = 4;
+  int64 created_at = 5;
+}
+
+message Participant {
+  string user_id = 1;
+  string display_name = 2;
+  bool muted = 3;
+  bool video_enabled = 4;
+}
+
+message Empty {}

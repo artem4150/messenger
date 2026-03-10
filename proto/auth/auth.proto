@@ -1,0 +1,109 @@
+syntax = "proto3";
+
+package messenger.auth;
+
+option go_package = "github.com/example/messenger/proto/auth;authpb";
+
+message RegisterRequest {
+  string email = 1;
+  string password = 2;
+  string display_name = 3;
+}
+
+message RegisterResponse {
+  string user_id = 1;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message LoginResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+}
+
+message RefreshRequest {
+  string refresh_token = 1;
+}
+
+message RefreshResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+}
+
+message ValidateRequest {
+  string access_token = 1;
+}
+
+message ValidateResponse {
+  string user_id = 1;
+  map<string, string> claims = 2;
+}
+
+message GetProfileRequest {
+  string user_id = 1;
+}
+
+message ProfileResponse {
+  string user_id = 1;
+  string email = 2;
+  string display_name = 3;
+  string avatar_url = 4;
+  int64 created_at = 5;
+}
+
+message UpdateProfileRequest {
+  string user_id = 1;
+  string display_name = 2;
+  string avatar_url = 3;
+}
+
+message ChangePasswordRequest {
+  string user_id = 1;
+  string old_password = 2;
+  string new_password = 3;
+}
+
+message ChangePasswordResponse {}
+
+message UserSummary {
+  string id = 1;
+  string user_id = 2;
+  string kind = 3;
+  string title = 4;
+  string content = 5;
+  int64 created_at = 6;
+}
+
+message SaveSummaryRequest {
+  string user_id = 1;
+  string kind = 2;
+  string title = 3;
+  string content = 4;
+}
+
+message SaveSummaryResponse {
+  UserSummary summary = 1;
+}
+
+message ListSummariesRequest {
+  string user_id = 1;
+}
+
+message ListSummariesResponse {
+  repeated UserSummary summaries = 1;
+}
+
+service AuthService {
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc Refresh(RefreshRequest) returns (RefreshResponse);
+  rpc Validate(ValidateRequest) returns (ValidateResponse);
+  rpc GetProfile(GetProfileRequest) returns (ProfileResponse);
+  rpc UpdateProfile(UpdateProfileRequest) returns (ProfileResponse);
+  rpc ChangePassword(ChangePasswordRequest) returns (ChangePasswordResponse);
+  rpc SaveSummary(SaveSummaryRequest) returns (SaveSummaryResponse);
+  rpc ListSummaries(ListSummariesRequest) returns (ListSummariesResponse);
+}

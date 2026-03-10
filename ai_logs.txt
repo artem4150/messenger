@@ -1,0 +1,3 @@
+{"level":"info","ts":"2026-03-05T05:48:32.638+0500","caller":"ai/main.go:93","msg":"ai service started","service":"ai","grpc_port":"9090","provider":"gemini"}
+{"level":"info","ts":"2026-03-05T06:01:44.482+0500","caller":"ai/main.go:103","msg":"shutting down ai...","service":"ai"}
+{"level":"info","ts":"2026-03-05T06:01:44.482+0500","caller":"ai/main.go:105","msg":"ai stopped","service":"ai"}

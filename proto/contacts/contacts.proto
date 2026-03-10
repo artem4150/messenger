@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package messenger.contacts;
+
+option go_package = "github.com/example/messenger/proto/contacts;contactspb";
+
+import "common/common.proto";
+
+message AddContactRequest {
+  string contact_id = 1;
+}
+
+message AddContactResponse {
+  bool ok = 1;
+}
+
+message RemoveContactRequest {
+  string contact_id = 1;
+}
+
+message RemoveContactResponse {
+  bool ok = 1;
+}
+
+message BlockUserRequest {
+  string user_id = 1;
+}
+
+message BlockUserResponse {
+  bool ok = 1;
+}
+
+message UnblockUserRequest {
+  string user_id = 1;
+}
+
+message UnblockUserResponse {
+  bool ok = 1;
+}
+
+message ListContactsRequest {
+  messenger.common.Pagination pagination = 1;
+}
+
+message Contact {
+  string user_id = 1;
+  string display_name = 2;
+  string email = 3;
+  string status = 4;
+}
+
+message ListContactsResponse {
+  repeated Contact contacts = 1;
+  string next_cursor = 2;
+}
+
+message SearchUsersRequest {
+  string query = 1;
+  messenger.common.Pagination pagination = 2;
+}
+
+message SearchUsersResponse {
+  repeated Contact users = 1;
+  string next_cursor = 2;
+}
+
+service ContactsService {
+  rpc AddContact(AddContactRequest) returns (AddContactResponse);
+  rpc RemoveContact(RemoveContactRequest) returns (RemoveContactResponse);
+  rpc BlockUser(BlockUserRequest) returns (BlockUserResponse);
+  rpc UnblockUser(UnblockUserRequest) returns (UnblockUserResponse);
+  rpc ListContacts(ListContactsRequest) returns (ListContactsResponse);
+  rpc SearchUsers(SearchUsersRequest) returns (SearchUsersResponse);
+}
